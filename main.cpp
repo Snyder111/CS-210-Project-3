@@ -1,11 +1,22 @@
+/*
+Good Comment
+Program: Shopping List Frequencies
+Author: Alexander Snyder
+Date: 12/7/26
+Purpose: Condenses input.txt to a Name Frequency pair in frequency.dat;
+         The User may print this information to the console as is, as a
+         histogram, or search for a specific name's frequency.
+*/
+
 #include <iostream>
-#include <iomanip>
 #include <fstream>
 #include <string>
-#include <map>
+
 #include "ShoppingList.h"
+
 using namespace std;
 
+// prints operation menu to console
 void printMenu() {
     cout << "==== Operation Menu ====" << endl;
     cout << "1: Get Frequency of Specific Item" << endl;
@@ -15,6 +26,7 @@ void printMenu() {
     cout << "Option: ";
 }
 
+// main function; runs on program start
 int main() {
     ShoppingList list; // ShoppingList object
     ifstream fin; // input file stream
@@ -52,8 +64,8 @@ int main() {
     bool quit = false;
     while(!quit) {
         printMenu();
+        
         cin >> i;
-
         switch(i) {
             case 1: // frequency of item from user
                 cout << "Enter item to look for: ";
@@ -61,21 +73,25 @@ int main() {
                 i = list.GetFreq(s);
                 cout << s << " appears " << i << (i == 1 ? " time." : " times.") << endl << endl;
                 break;
+
             case 2: // number frequency
                 cout << "==== Frequency of Each Item ====" << endl;
                 list.PrintList(cout);
                 cout << endl;
                 break;
+
             case 3: // histogram frequncy
                 cout << "==== Histogram for Each Item ====" << endl;
                 list.PrintList(cout, true);
                 cout << endl;
                 break;
+
             case 4: // end program
                 cout << "Ending program" << endl;
                 quit = true;
                 break;
-            default: // misinput
+
+            default: // invalid input
                 cout << i << " not a recognized option." << endl;
         }
     }
